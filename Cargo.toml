@@ -1,0 +1,63 @@
+[package]
+name = "mavi-uhid"
+version = "0.1.0"
+edition = "2024"
+publish = false
+rust-version = "1.100.0"
+license = "Apache-2.0"
+authors = ["René Kijewski <crates.io@k6i.de>"]
+
+[dependencies]
+bitflags = { version = "2.13.2", features = ["bytemuck"] }
+bytemuck = { version = "1.25.2", features = ["derive"] }
+clap = { version = "4.6.8", features = ["cargo", "derive"] }
+nusb = { version = "0.2.9", features = ["tokio"] }
+pretty-error-debug = "0.3.2"
+rustix = { version = "1.1.6", features = ["linux_5_11", "process", "stdio", "termios", "thread"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["io-util", "rt", "tracing"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+uhid-virt = "0.0.8"
+
+[lints]
+workspace = true
+
+[workspace]
+resolver = "3"
+members = ["."]
+
+[workspace.lints.rust]
+unknown_lints = { level = "allow", priority = -1 }
+unsafe_code = { level = "deny", priority = -1 }
+
+absolute_paths_not_starting_with_crate = "warn"
+elided_lifetimes_in_paths = "warn"
+explicit_outlives_requirements = "warn"
+meta_variable_misuse = "warn"
+missing_copy_implementations = "warn"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+non_ascii_idents = "warn"
+noop_method_call = "warn"
+single_use_lifetimes = "warn"
+trivial_casts = "warn"
+unreachable_pub = "warn"
+unused_crate_dependencies = "warn"
+warnings = "warn"
+
+[workspace.lints.clippy]
+collapsible_match = "warn"
+expect_used = "warn"
+match_ref_pats = "warn"
+match_same_arms = "warn"
+match_single_binding = "warn"
+needless_bool = "deny"
+needless_late_init = "warn"
+needless_match = "warn"
+redundant_guards = "warn"
+redundant_pattern = "warn"
+redundant_pattern_matching = "warn"
+single_match = "warn"
+single_match_else = "warn"
+unwrap_used = "warn"

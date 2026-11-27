@@ -1,0 +1,29 @@
+Counting from 0:
+
+- Byte 0: unknown, always 0x00
+- Byte 1: unknown, always 0x14 (probably the length of the frame)
+- Byte 2's bits:
+  - 0x01 (left of the wheel) up
+  - 0x02 (left of the wheel) down
+  - 0x04 (left of the wheel) left
+  - 0x08 (left of the wheel) right
+  - 0x10 (left of the wheel) menu
+  - 0x20 (left of the wheel) copy
+  - 0x40 (left of the wheel) LS
+  - 0x80 (left of the wheel) RS
+- Byte 3's bits:
+  - 0x01 (left of the wheel) LB | (right of the wheel) gear down | (on the wheel) paddle left
+  - 0x02 (left of the wheel) RB | (right of the wheel) gear up | (on the wheel) paddle right
+  - 0x04 (left of the wheel) home
+  - 0x10 (on the wheel) A
+  - 0x20 (on the wheel) B
+  - 0x40 (on the wheel) X
+  - 0x80 (on the wheel) Y | (right of the wheel) gear into reverse
+- Byte 4: brake pedal
+  - 0x00 fully released
+  - 0xff fully pressed | (left of the wheel) LT
+- Byte 5: gas pedal:
+  - 0x00 fully released
+  - 0xff fully pressed | (left of the wheel) RT
+- Bytes 6-7: steering wheel (i16, little endian, 0x0000=centered, 0x0001..=0x7fff=right, 0xffff-0x8000=left)
+- Bytes 8-19: unknown, always `00 00 00 00 ff ff 00 00 00 00 00 00`
