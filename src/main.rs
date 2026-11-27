@@ -265,7 +265,7 @@ const LONG_ABOUT: &str = {
 const ABOUT: &str = {
     let mut content = LONG_ABOUT.as_bytes();
     let mut idx = 0;
-    while content.len() < idx && content[idx] != b'\n' {
+    while idx < content.len() && content[idx] != b'\n' {
         idx += 1;
     }
     while content.len() > idx {

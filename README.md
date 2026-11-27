@@ -1,6 +1,6 @@
 # movi-uhid
 
-User-space HID transport drivers for “Trust GXT 289 Movi Gaming Steering Wheel”.
+User-space HID transport drivers for a “Trust GXT 289 Movi Gaming Steering Wheel”.
 Needs do be run as `root` for now.
 
 Implemented:

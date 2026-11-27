@@ -1,11 +1,13 @@
 [package]
 name = "mavi-uhid"
 version = "0.1.0"
+description = "User-space HID transport drivers for a “Trust GXT 289 Movi Gaming Steering Wheel”."
 edition = "2024"
 publish = false
 rust-version = "1.100.0"
 license = "Apache-2.0"
 authors = ["René Kijewski <crates.io@k6i.de>"]
+repository = "https://github.com/Kijewski/movi-uhid"
 
 [dependencies]
 bitflags = { version = "2.13.2", features = ["bytemuck"] }
